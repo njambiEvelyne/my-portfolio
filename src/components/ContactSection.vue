@@ -77,22 +77,24 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <section id="contact" class="bg-black px-6 py-24">
+  <section id="contact" class="scroll-mt-20 bg-black px-6 py-24">
     <div class="mx-auto max-w-6xl">
 
       <!-- Section heading -->
-      <div class="mb-16 text-center">
-        <p class="mb-3 font-semibold tracking-widest text-[#46EF77]">
+      <div class="mb-12">
+        <p class="mb-3 text-sm font-bold tracking-[0.3em] text-[#46EF77]">
           GET IN TOUCH
         </p>
 
         <h2 class="text-4xl font-extrabold text-white sm:text-5xl">
-          Contact Me
+          Contact Me<span class="text-[#46EF77]">.</span>
         </h2>
 
-        <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[#BDBDBD]">
-          Have a project in mind or an opportunity to discuss?
-          I'd love to hear from you.
+        <div class="mt-5 h-1 w-20 rounded-full bg-[#46EF77]"></div>
+
+        <p class="mt-6 max-w-2xl text-base leading-8 text-[#BDBDBD]">
+          Open to opportunities, freelance work and collaborations.
+          Feel free to get in touch.
         </p>
       </div>
 
@@ -105,10 +107,9 @@ async function handleSubmit() {
             Let's Connect
           </h3>
 
-          <p class="mb-8 leading-7 text-[#BDBDBD]">
-            I'm open to opportunities, collaborations and
-            conversations about software development.
-            Feel free to reach out.
+          <p class="mb-8 max-w-md leading-7 text-[#BDBDBD]">
+            Have an opportunity or project to discuss?
+            I'd be happy to hear from you.
           </p>
 
           <div class="space-y-7">
