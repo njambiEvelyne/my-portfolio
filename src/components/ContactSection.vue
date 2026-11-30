@@ -84,7 +84,7 @@ function handleSubmit() {
               </p>
 
               <a
-                href="mailto:your-email@example.com"
+                href="mailto:evelynenganga76@gmail.com"
                 class="break-all text-white transition hover:text-[#46EF77]"
               >
                 evelynenganga76@gmail.com
