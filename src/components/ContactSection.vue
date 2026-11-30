@@ -7,9 +7,11 @@ const email = ref('')
 const message = ref('')
 const successMessage = ref('')
 const messageIsError = ref(false)
+const isSubmitting = ref(false)
 
-function handleSubmit() {
+async function handleSubmit() {
   successMessage.value = ''
+  messageIsError.value = false
 
   if (
     !name.value.trim() ||
@@ -29,14 +31,48 @@ function handleSubmit() {
     return
   }
 
-  successMessage.value =
-    'Your details have been validated successfully! Email sending will be connected soon.'
+  isSubmitting.value = true
 
-  messageIsError.value = false
+  const formData = new FormData()
+  formData.append('name', name.value)
+  formData.append('email', email.value)
+  formData.append('message', message.value)
 
-  name.value = ''
-  email.value = ''
-  message.value = ''
+  try {
+    const response = await fetch(
+      'https://formspree.io/f/xnpdkzoa',
+      {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      },
+    )
+
+    if (response.ok) {
+      successMessage.value =
+        'Thank you! Your message has been sent successfully.'
+      messageIsError.value = false
+
+      name.value = ''
+      email.value = ''
+      message.value = ''
+    } else {
+      const result = await response.json().catch(() => null)
+
+      successMessage.value =
+        result?.errors?.map((error) => error.message).join(' ') ||
+        'Sorry, your message could not be sent. Please try again.'
+      messageIsError.value = true
+    }
+  } catch {
+    successMessage.value =
+      'A connection error occurred. Please check your internet and try again.'
+    messageIsError.value = true
+  } finally {
+    isSubmitting.value = false
+  }
 }
 </script>
 
@@ -186,7 +222,7 @@ function handleSubmit() {
             ></textarea>
           </div>
 
-          <!-- Validation feedback -->
+          <!-- Submission feedback -->
           <p
             v-if="successMessage"
             class="mb-5 text-sm"
@@ -199,9 +235,10 @@ function handleSubmit() {
 
           <button
             type="submit"
-            class="w-full rounded-full bg-[#46EF77] px-6 py-3 font-bold text-black transition hover:bg-white"
+            :disabled="isSubmitting"
+            class="w-full rounded-full bg-[#46EF77] px-6 py-3 font-bold text-black transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Send Message
+            {{ isSubmitting ? 'Sending...' : 'Send Message' }}
           </button>
 
         </form>
