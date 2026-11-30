@@ -1,34 +1,48 @@
 
 <script setup>
+import ujimaImage from '../assets/images/ujima-sacco.png'
+import edulearnImage from '../assets/images/edulearn.png'
+import libraryImage from '../assets/images/library-management.png'
+import studentImage from '../assets/images/student-registration.png'
+
 const projects = [
   {
     number: 'PROJECT 01',
     title: 'Ujima SACCO',
     description:
       'A web-based platform designed to help savings groups manage their finances. Members can track contributions, monitor group funds, manage loans and maintain records of financial transactions.',
-    technologies: ['React', 'Node.js', 'PostgreSQL']
+    technologies: ['React', 'Node.js', 'PostgreSQL'],
+    image: ujimaImage,
+    liveUrl: 'https://ujima-sacco-two.vercel.app/',
+    codeUrl: 'https://github.com/njambiEvelyne/Ujima-Sacco',
   },
   {
     number: 'PROJECT 02',
-    title: 'E-learning System',
+    title: 'EDULEARN - E-learning System',
     description:
       'An e-learning platform developed using Python and Django, with Django REST Framework for API development and SQL for database management.',
-    technologies: ['Python', 'Django', 'Django REST Framework', 'SQL']
+    technologies: ['Python', 'Django', 'Django REST Framework', 'SQL'],
+    image: edulearnImage,
+    codeUrl: 'https://github.com/njambiEvelyne/elearning-platform',
   },
   {
     number: 'PROJECT 03',
     title: 'Library Management System',
     description:
-      'A web application developed to support library management activities and organize library-related information.',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'React']
+      'A backend application for managing library users, books and genres, with a structured relational database and organised data management.',
+    technologies: ['NestJS', 'TypeScript', 'Prisma ORM', 'PostgreSQL', 'Neon'],
+    image: libraryImage,
+    codeUrl: 'https://github.com/njambiEvelyne/library-management-system',
   },
   {
     number: 'PROJECT 04',
     title: 'Student Registration System',
     description:
-      'An Android-based application that allows student details to be registered, stored in a MySQL database and displayed as registered records.',
-    technologies: ['Java', 'PHP', 'MySQL']
-  }
+      'An Android-based student registration application that collects student details, including full name, email, gender, study programme and study mode.',
+    technologies: ['Java', 'PHP', 'MySQL'],
+    image: studentImage,
+    codeUrl: 'https://github.com/njambiEvelyne/StudentRegistration',
+  },
 ]
 </script>
 
@@ -49,39 +63,80 @@ const projects = [
         <div class="mt-5 h-1 w-20 rounded-full bg-[#46EF77]"></div>
 
         <p class="mt-6 max-w-2xl text-base leading-8 text-[#BDBDBD]">
-          A selection of projects demonstrating my experience in
-          software development and building practical digital solutions.
+          A selection of projects demonstrating my experience in software
+          development and building practical digital solutions.
         </p>
       </div>
 
-      <!-- Projects grid -->
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <!-- Project cards -->
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
 
         <article
           v-for="project in projects"
           :key="project.number"
-          class="rounded-xl border border-[#222222] bg-[#101010] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#46EF77]"
+          class="overflow-hidden rounded-xl border border-[#222222] bg-[#101010] transition duration-300 hover:-translate-y-1 hover:border-[#46EF77]"
         >
-          <p class="mb-4 text-sm font-semibold tracking-widest text-[#46EF77]">
-            {{ project.number }}
-          </p>
 
-          <h3 class="mb-4 text-2xl font-bold text-white">
-            {{ project.title }}
-          </h3>
+          <!-- Project image -->
+          <div class="aspect-video overflow-hidden">
+            <img
+              :src="project.image"
+              :alt="project.title + ' project preview'"
+              class="h-full w-full object-cover"
+            />
+          </div>
 
-          <p class="mb-6 text-sm leading-7 text-[#BDBDBD]">
-            {{ project.description }}
-          </p>
+          <!-- Project information -->
+          <div class="p-7">
 
-          <div class="flex flex-wrap gap-2">
-            <span
-              v-for="technology in project.technologies"
-              :key="technology"
-              class="rounded-full border border-[#333333] bg-black px-3 py-2 text-xs font-medium text-[#46EF77]"
-            >
-              {{ technology }}
-            </span>
+            <p class="mb-3 text-sm font-semibold tracking-widest text-[#46EF77]">
+              {{ project.number }}
+            </p>
+
+            <h3 class="mb-4 text-2xl font-bold text-white">
+              {{ project.title }}
+            </h3>
+
+            <p class="mb-6 leading-7 text-[#BDBDBD]">
+              {{ project.description }}
+            </p>
+
+            <!-- Technologies -->
+            <div class="mb-7 flex flex-wrap gap-2">
+              <span
+                v-for="technology in project.technologies"
+                :key="technology"
+                class="rounded-full border border-[#333333] px-3 py-1 text-sm text-[#46EF77]"
+              >
+                {{ technology }}
+              </span>
+            </div>
+
+            <!-- Project links -->
+            <div class="flex flex-wrap gap-4">
+
+              <a
+                v-if="project.liveUrl"
+                :href="project.liveUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full bg-[#46EF77] px-5 py-2 font-semibold text-black transition hover:bg-white"
+              >
+                Live Demo →
+              </a>
+
+              <a
+                v-if="project.codeUrl"
+                :href="project.codeUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full border border-[#46EF77] px-5 py-2 font-semibold text-[#46EF77] transition hover:bg-[#46EF77] hover:text-black"
+              >
+                View Code →
+              </a>
+
+            </div>
+
           </div>
         </article>
 
