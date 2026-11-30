@@ -3,82 +3,47 @@
 const skillGroups = [
   {
     title: 'Frontend Development',
-    description: 'Building modern and responsive user interfaces.',
+    description: 'Building responsive and interactive user interfaces.',
     skills: [
       'HTML',
       'CSS',
       'JavaScript',
-      'React',
       'Vue.js',
+      'React',
       'Tailwind CSS',
-      'Bootstrap'
+      'BootStrap',
+      'React',
+      'Typescript'
     ]
   },
   {
-    title: 'Backend Development',
-    description: 'Developing application logic and server-side functionality.',
+    title: 'Backend & Data',
+    description: 'Developing server-side applications and working with databases.',
     skills: [
       'Python',
       'Django',
       'Django REST Framework',
-      'Java',
+      'Node.js',
       'PHP',
-      'Node.js'
-      
-    ]
-  },
-  {
-    title: 'Databases',
-    description: 'Working with data storage and database management.',
-    skills: [
-      'MySQL',
+      'Java',
+      'NestJS',
       'PostgreSQL',
-      'SQL',
-      'XAMPP',
-      'phpMyAdmin'
-    ]
-  },
-  {
-    title: 'API Development & Testing',
-    description: 'Working with APIs and checking application functionality.',
-    skills: [
-      'Postman',
-      'Insomnia',
-      'API Testing',
-      'Manual Testing',
-      'Functional Testing'
+      'MySQL',
+      'MongoDB'
     ]
   },
   {
     title: 'Development Tools',
-    description: 'Managing code, development environments and code quality.',
+    description: 'Tools for version control, API development, design and deployment.',
     skills: [
-      'Antigravity IDE',
       'Git',
       'GitHub',
-      'npm',
-      'pip',
-      'Prettier',
-      'GitHub Copilot',
-      'Cursor'
-    ]
-  },
-  {
-    title: 'Design & Prototyping',
-    description: 'Creating designs, layouts and visual prototypes.',
-    skills: [
+      'Postman',
       'Figma',
-      'Canva',
-      'Adobe'
-    ]
-  },
-  {
-    title: 'Deployment & Collaboration',
-    description: 'Deploying applications and collaborating on projects.',
-    skills: [
-      'Netlify',
       'Vercel',
-      'Heroku',
+      'Insomnia',
+      'Heroku'
+      
     ]
   }
 ]
@@ -89,7 +54,7 @@ const skillGroups = [
     <div class="mx-auto max-w-6xl">
 
       <!-- Section heading -->
-      <div class="mb-14">
+      <div class="mb-12">
         <p class="mb-3 text-sm font-bold tracking-[0.3em] text-[#46EF77]">
           MY TECHNICAL EXPERTISE
         </p>
@@ -101,8 +66,8 @@ const skillGroups = [
         <div class="mt-5 h-1 w-20 rounded-full bg-[#46EF77]"></div>
 
         <p class="mt-6 max-w-2xl text-base leading-8 text-[#BDBDBD]">
-          Technologies, tools and platforms I use across software
-          development, design, testing and deployment.
+          Technologies and tools I use to build applications,
+          manage data and develop practical digital solutions.
         </p>
       </div>
 
@@ -133,15 +98,6 @@ const skillGroups = [
           </div>
         </div>
 
-      </div>
-
-      <!-- Closing statement -->
-      <div class="mt-16 border-t border-[#222222] pt-8 text-center">
-        <p class="text-sm font-medium tracking-wide text-[#BDBDBD]">
-          Building with technology.
-          <span class="text-[#46EF77]">Learning continuously.</span>
-          Creating with purpose.
-        </p>
       </div>
 
     </div>
