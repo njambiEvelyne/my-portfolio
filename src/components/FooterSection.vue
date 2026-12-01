@@ -1,10 +1,14 @@
 
 <template>
-  <footer class="border-t border-[#222222] bg-black px-6 py-8">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 sm:flex-row">
-
+  <footer class="relative border-t border-[#222222] bg-black px-6 py-8">
+    <div
+      class="relative z-10 mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 sm:flex-row"
+    >
       <!-- Brand -->
-      <a href="#home" class="text-2xl font-extrabold text-white">
+      <a
+        href="#home"
+        class="text-2xl font-extrabold text-white transition hover:text-[#46EF77]"
+      >
         Evelyne<span class="text-[#46EF77]">.</span>
       </a>
 
@@ -21,7 +25,6 @@
       >
         Back to top ↑
       </a>
-
     </div>
   </footer>
 </template>
