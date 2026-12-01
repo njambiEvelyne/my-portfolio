@@ -14,26 +14,42 @@ import profileImage from '../assets/images/my-photo.png'
 
       <!-- Introduction -->
       <div>
-        <p class="mb-4 text-lg font-semibold tracking-widest text-[#46EF77]">
+
+        <p
+          v-reveal="0"
+          class="mb-4 text-lg font-semibold tracking-widest text-[#46EF77]"
+        >
           HELLO, I'M
         </p>
 
-        <h1 class="text-5xl font-extrabold leading-tight text-white sm:text-6xl">
+        <h1
+          v-reveal="120"
+          class="text-5xl font-extrabold leading-tight text-white sm:text-6xl"
+        >
           Evelyne
           <span class="text-[#46EF77]">Ng'ang'a</span>
         </h1>
 
-        <h2 class="mt-5 text-2xl font-bold text-white sm:text-3xl">
+        <h2
+          v-reveal="220"
+          class="mt-5 text-2xl font-bold text-white sm:text-3xl"
+        >
           Software Developer
         </h2>
 
-        <p class="mt-6 max-w-lg text-lg leading-8 text-[#BDBDBD]">
+        <p
+          v-reveal="320"
+          class="mt-6 max-w-lg text-lg leading-8 text-[#BDBDBD]"
+        >
           I build functional and user-friendly web applications, turning ideas
           into practical digital solutions.
         </p>
 
         <!-- Buttons -->
-        <div class="mt-9 flex flex-wrap gap-4">
+        <div
+          v-reveal="420"
+          class="mt-9 flex flex-wrap gap-4"
+        >
           <a
             href="#projects"
             class="rounded-full bg-[#46EF77] px-7 py-3 font-bold text-black transition hover:bg-white"
@@ -48,12 +64,16 @@ import profileImage from '../assets/images/my-photo.png'
             Contact Me
           </a>
         </div>
+
       </div>
 
       <!-- Profile Image -->
-      <div class="flex justify-center">
+      <div
+        v-reveal="250"
+        class="flex justify-center"
+      >
         <div
-          class="flex h-72 w-72 items-center justify-center rounded-full bg-[#46EF77] p-2 sm:h-96 sm:w-96"
+          class="hero-photo flex h-72 w-72 items-center justify-center rounded-full bg-[#46EF77] p-2 sm:h-96 sm:w-96"
         >
           <div
             class="h-full w-full overflow-hidden rounded-full border-4 border-black bg-[#101010]"
