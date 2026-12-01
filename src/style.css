@@ -1,6 +1,10 @@
 
 @import "tailwindcss";
 
+/* ========================================
+   PORTFOLIO THEME
+======================================== */
+
 :root {
   --color-background: #000000;
   --color-surface: #101010;
@@ -8,27 +12,174 @@
   --color-text: #FFFFFF;
   --color-muted: #BDBDBD;
   --color-border: #222222;
+
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ========================================
+   GLOBAL STYLING
+======================================== */
+
+* {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  background: #000000;
+  scroll-padding-top: 85px;
+  background: var(--color-background);
 }
 
 body {
   margin: 0;
-  background: #000000;
-  color: #FFFFFF;
+  background: var(--color-background);
+  color: var(--color-text);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
 
 #app {
   min-height: 100vh;
-  background: #000000;
-  color: #FFFFFF;
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 ::selection {
-  background: #46EF77;
-  color: #000000;
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+/* ========================================
+   SCROLL REVEAL ANIMATIONS
+======================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  filter: blur(3px);
+
+  transition:
+    opacity 0.85s var(--transition-smooth),
+    transform 0.85s var(--transition-smooth),
+    filter 0.85s var(--transition-smooth);
+
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* ========================================
+   PROJECT AND SKILL CARD EFFECTS
+======================================== */
+
+.card {
+  position: relative;
+  transition:
+    transform 0.4s var(--transition-smooth),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background-color 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--color-accent);
+  box-shadow:
+    0 12px 35px -15px rgb(70 239 119 / 35%),
+    0 0 18px rgb(70 239 119 / 7%);
+}
+
+/* ========================================
+   BUTTON INTERACTIONS
+======================================== */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a[class*="rounded-full"] {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s var(--transition-smooth),
+    box-shadow 0.3s ease;
+}
+
+a[class*="rounded-full"]:hover {
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   HERO PORTRAIT ANIMATION
+======================================== */
+
+.hero-photo {
+  animation: float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* ========================================
+   SUBTLE SECTION DIVISION
+======================================== */
+
+section {
+  position: relative;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .hero-photo {
+    animation: none;
+  }
+}
+
+/* ========================================
+   SMALL SCREEN OPTIMISATION
+======================================== */
+
+@media (max-width: 640px) {
+  .reveal {
+    transform: translateY(18px);
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+  }
 }
