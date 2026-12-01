@@ -2,10 +2,14 @@
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (!entry.isIntersecting) return
-
-      entry.target.classList.add('is-visible')
-      observer.unobserve(entry.target)
+      if (entry.isIntersecting) {
+        // Show the element when it enters the screen.
+        entry.target.classList.add('is-visible')
+      } else {
+        // Hide it when it leaves the screen.
+        // This allows the animation to play again when revisited.
+        entry.target.classList.remove('is-visible')
+      }
     })
   },
   {
@@ -19,8 +23,6 @@ export const vReveal = {
     el.classList.add('reveal')
     el.style.setProperty('--delay', `${value}ms`)
 
-    // Give the browser time to render the hidden state
-    // before starting the intersection observer.
     requestAnimationFrame(() => {
       if (el.isConnected) {
         observer.observe(el)
