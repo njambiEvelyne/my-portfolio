@@ -18,7 +18,14 @@ export const vReveal = {
   mounted(el, { value = 0 }) {
     el.classList.add('reveal')
     el.style.setProperty('--delay', `${value}ms`)
-    observer.observe(el)
+
+    // Give the browser time to render the hidden state
+    // before starting the intersection observer.
+    requestAnimationFrame(() => {
+      if (el.isConnected) {
+        observer.observe(el)
+      }
+    })
   },
 
   unmounted(el) {
