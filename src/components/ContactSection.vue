@@ -160,6 +160,21 @@ async function handleSubmit() {
               </a>
             </div>
 
+            <!-- Download CV -->
+            <div>
+              <p class="mb-2 text-sm font-semibold text-[#46EF77]">
+                My CV
+              </p>
+
+              <a
+                href="/evelyne-nganga-cv.pdf"
+                download="Evelyne_Nganga_CV.pdf"
+                class="inline-block rounded-full bg-[#46EF77] px-6 py-3 font-bold text-black transition hover:bg-white"
+              >
+                Download CV ↓
+              </a>
+            </div>
+
           </div>
         </div>
 
