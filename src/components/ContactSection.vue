@@ -82,17 +82,29 @@ async function handleSubmit() {
 
       <!-- Section heading -->
       <div class="mb-12">
-        <p class="mb-3 text-sm font-bold tracking-[0.3em] text-[#46EF77]">
+        <p
+          v-reveal="0"
+          class="mb-3 text-sm font-bold tracking-[0.3em] text-[#46EF77]"
+        >
           GET IN TOUCH
         </p>
 
-        <h2 class="text-4xl font-extrabold text-white sm:text-5xl">
+        <h2
+          v-reveal="120"
+          class="text-4xl font-extrabold text-white sm:text-5xl"
+        >
           Contact Me<span class="text-[#46EF77]">.</span>
         </h2>
 
-        <div class="mt-5 h-1 w-20 rounded-full bg-[#46EF77]"></div>
+        <div
+          v-reveal="200"
+          class="mt-5 h-1 w-20 rounded-full bg-[#46EF77]"
+        ></div>
 
-        <p class="mt-6 max-w-2xl text-base leading-8 text-[#BDBDBD]">
+        <p
+          v-reveal="280"
+          class="mt-6 max-w-2xl text-base leading-8 text-[#BDBDBD]"
+        >
           Open to opportunities, freelance work and collaborations.
           Feel free to get in touch.
         </p>
@@ -103,11 +115,17 @@ async function handleSubmit() {
 
         <!-- Contact information -->
         <div>
-          <h3 class="mb-6 text-2xl font-bold text-white">
+          <h3
+            v-reveal="100"
+            class="mb-6 text-2xl font-bold text-white"
+          >
             Let's Connect
           </h3>
 
-          <p class="mb-8 max-w-md leading-7 text-[#BDBDBD]">
+          <p
+            v-reveal="200"
+            class="mb-8 max-w-md leading-7 text-[#BDBDBD]"
+          >
             Have an opportunity or project to discuss?
             I'd be happy to hear from you.
           </p>
@@ -115,7 +133,7 @@ async function handleSubmit() {
           <div class="space-y-7">
 
             <!-- Email -->
-            <div>
+            <div v-reveal="250">
               <p class="mb-2 text-sm font-semibold text-[#46EF77]">
                 Email
               </p>
@@ -129,7 +147,7 @@ async function handleSubmit() {
             </div>
 
             <!-- GitHub -->
-            <div>
+            <div v-reveal="350">
               <p class="mb-2 text-sm font-semibold text-[#46EF77]">
                 GitHub
               </p>
@@ -145,7 +163,7 @@ async function handleSubmit() {
             </div>
 
             <!-- LinkedIn -->
-            <div>
+            <div v-reveal="450">
               <p class="mb-2 text-sm font-semibold text-[#46EF77]">
                 LinkedIn
               </p>
@@ -161,7 +179,7 @@ async function handleSubmit() {
             </div>
 
             <!-- Download CV -->
-            <div>
+            <div v-reveal="550">
               <p class="mb-2 text-sm font-semibold text-[#46EF77]">
                 My CV
               </p>
@@ -180,6 +198,7 @@ async function handleSubmit() {
 
         <!-- Contact form -->
         <form
+          v-reveal="250"
           @submit.prevent="handleSubmit"
           class="rounded-2xl border border-[#222222] bg-[#101010] p-8"
         >
